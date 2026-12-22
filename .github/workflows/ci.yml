@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -12,9 +13,7 @@ concurrency:
 jobs:
   macos:
     name: macOS Universal AU + VST3
-    # Intel hosted runners are a separate pool from macos-latest/arm64, which
-    # has been cancelling queued jobs after ~15 minutes without starting.
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
